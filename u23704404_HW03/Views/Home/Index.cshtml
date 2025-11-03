@@ -1,0 +1,371 @@
+﻿@model u23704404_HW03.Models.HomePageModel
+
+@{
+    ViewBag.Title = "BikeStores";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <section class="row" aria-labelledby="aspnetTitle">
+
+        <div class="jumbotron-custom">
+            <h1 class="display-4">Welcome to BikeStores</h1>
+            <p class="lead">
+                At BikeStores, we’re passionate about cycling and
+                committed to helping you find the perfect bike. From high-performance road
+                bikes and rugged mountain bikes to comfortable city cruisers, we offer a
+                wide selection to suit riders of all ages and skill levels.
+            </p>
+            <hr class="my-4" />
+
+            <p>
+                <a href="@Url.Action("Index", "Products")" class="btn btn-primary btn-lg">View Catalogue</a>
+            </p>
+        </div>
+    </section>
+
+    <div class="row">
+        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
+
+            @*staff*@
+            <div class="card">
+                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-users"></i> Staff</h4>
+
+                    <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addStaffModal">
+                        <i class="fas fa-plus-circle"></i> Add Staff
+                    </button>
+
+                </div>
+
+                <div class=" card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th><i class="fas fa-hashtag"></i> ID</th>
+                                    <th><i class="fas fa-user"></i> Name</th>
+                                    <th><i class="fas fa-envelope"></i> Email</th>
+                                    <th><i class="fas fa-phone"></i> Phone</th>
+                                    <th><i class="fas fa-store"></i> Store</th>
+                                    <th><i class="fas fa-user-tie"></i> Manager</th>
+                                    <th><i class="fas fa-check-circle"></i> Active</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.staffs)
+                                {
+                                    <tr>
+                                        <td>@item.staff_id</td>
+                                        <td><strong>@item.first_name @item.last_name</strong></td>
+                                        <td>@item.email</td>
+                                        <td>@item.phone</td>
+                                        <td>@(item.store != null ? item.store.store_name : "N/A")</td>
+                                        <td>
+                                            @if (item.active == 1)
+                                            {
+                                                <span class="badge badge-success"><i class="fas fa-check"></i> Yes</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary"><i class="fas fa-times"></i> No</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @Html.PagedListPager(
+                            Model.staffs,
+                            page => Url.Action("Index", new { staffPage = page, customerPage = ViewBag.CurrentCustomerPage, productPage = ViewBag.CurrentProductPage, brandId = Model.SelectBrandId, categoryId = Model.SelectCategoryId })
+                        )
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="col-md-4" aria-labelledby="librariesTitle">
+
+            @*Customer*@
+            <div class="card" style="max-height: 685px; overflow-y: auto;">
+                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-users"></i> Customers</h4>
+                    <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+                        <i class="fas fa-plus-circle"></i> Add Customer
+                    </button>
+                </div>
+
+                <div class=" card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th><i class="fas fa-hashtag"></i> ID</th>
+                                    <th><i class="fas fa-user"></i> Name</th>
+                                    <th><i class="fas fa-envelope"></i> Email</th>
+                                    <th><i class="fas fa-phone"></i> Phone</th>
+                                    <th><i class="fas fa-store"></i> Address</th>
+                                    <th><i class="fas fa-user-tie"></i> City</th>
+                                    <th><i class="fas fa-check-circle"></i> State</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.customers)
+                                {
+                                    <tr>
+                                        <td>@item.customer_id</td>
+                                        <td><strong>@item.first_name @item.last_name</strong></td>
+                                        <td>@item.email</td>
+                                        <td>@item.phone</td>
+                                        <td>@item.street</td>
+                                        <td>@item.city</td>
+                                        <td>@item.state</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        @Html.PagedListPager(
+                            Model.customers,
+                            page => Url.Action("Index", new { customerPage = page, staffPage = ViewBag.CurrentStaffPage, productPage = ViewBag.CurrentProductPage, brandId = Model.SelectBrandId, categoryId = Model.SelectCategoryId })
+                        )
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="col-md-4" aria-labelledby="hostingTitle">
+
+            @*products*@
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-bicycle"></i> Products</h4>
+                </div>
+
+
+
+                <div class="card-body">
+                    
+
+                    <!-- Filter Form -->
+                    @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "mb-4" }))
+                    {
+                        <div class="row">
+                            <div class="col-md-4">
+
+                                <div class="form-group">
+                                    <label><i class="fas fa-tag"></i> Brand:</label>
+                                    @Html.DropDownList("brandId",
+                                        new SelectList(Model.brands, "brand_id", "brand_name", Model.SelectBrandId),
+                                        "All Brands",
+                                        new { @class = "form-control", onchange = "this.form.submit()" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label><i class="fas fa-list"></i> Category:</label>
+                                    @Html.DropDownList("categoryId",
+                                        new SelectList(Model.categories, "category_id", "category_name", Model.SelectCategoryId),
+                                        "All Categories",
+                                        new { @class = "form-control", onchange = "this.form.submit()" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label>&nbsp;</label>
+                                <div>
+
+                                    <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                                        <i class="fas fa-times"></i> Clear
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="row">
+                        @foreach (var item in Model.products)
+                        {
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-primary">
+                                            <i class="fas fa-bicycle"></i> @item.product_name
+                                        </h5>
+                                        <hr />
+                                        <p class="mb-2">
+                                            <strong><i class="fas fa-copyright"></i> Brand:</strong>
+                                            <span class="badge badge-info">@item.brand.brand_name</span>
+                                        </p>
+                                        <p class="mb-2">
+                                            <strong><i class="fas fa-layer-group"></i> Category:</strong>
+                                            <span class="badge badge-secondary">@item.category.category_name</span>
+                                        </p>
+                                        <p class="mb-2">
+                                            <strong><i class="fas fa-calendar"></i> Model Year:</strong> @item.model_year
+                                        </p>
+                                        <p class="mb-0">
+                                            <strong><i class="fas fa-dollar-sign"></i> Price:</strong>
+                                            <span class="text-success font-weight-bold">@item.list_price.ToString("C")</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+        </section>
+
+        @*create staff popup*@
+        <div class="modal fade" id="addStaffModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    @using (Html.BeginForm("Index", "Home", new
+                    {
+                        staffPage = ViewContext.RouteData.Values["staffPage"],
+                        customerPage = ViewContext.RouteData.Values["customerPage"],
+                        productPage = ViewContext.RouteData.Values["productPage"],
+                        brandId = Model.SelectBrandId,
+                        categoryId = Model.SelectCategoryId
+                    }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title"><i class="fas fa-user-plus"></i> Add New Staff Member</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-user"></i> First Name *</label>
+                                        @Html.TextBox("first_name", null, new { @class = "form-control", required = "required", placeholder = "Enter first name" })
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-user"></i> Last Name *</label>
+                                        @Html.TextBox("last_name", null, new { @class = "form-control", required = "required", placeholder = "Enter last name" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email *</label>
+                                @Html.TextBox("email", null, new { @class = "form-control", type = "email", required = "required", placeholder = "email@example.com" })
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Phone</label>
+                                @Html.TextBox("phone", null, new { @class = "form-control", placeholder = "(123) 456-7890" })
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-store"></i> Store *</label>
+                                @Html.DropDownList("store_id", (SelectList)ViewBag.Stores, "Select Store", new { @class = "form-control", required = "required" })
+                            </div>
+                            @*<div class="form-group">
+                                    <label><i class="fas fa-user-tie"></i> Manager</label>
+                                    @Html.DropDownList("manager_id", (SelectList)ViewBag.managers, "Select Manager (Optional)", new { @class = "form-control" })
+                                </div>*@
+                            <div class="form-group">
+                                <label><i class="fas fa-toggle-on"></i> Active Status</label>
+                                @Html.DropDownList("active", new SelectList(new[] {
+                                    new { Value = 1, Text = "Yes" },
+                                    new { Value = 0, Text = "No" }
+                                }, "Value", "Text", 1), new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Staff
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @*create customer popup*@
+        <div class="modal fade" id="addCustomerModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    @using (Html.BeginForm("Index", "Home", new
+                    {
+                        staffPage = ViewContext.RouteData.Values["staffPage"],
+                        customerPage = ViewContext.RouteData.Values["customerPage"],
+                        productPage = ViewContext.RouteData.Values["productPage"],
+                        brandId = Model.SelectBrandId,
+                        categoryId = Model.SelectCategoryId
+                    }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title"><i class="fas fa-user-plus"></i> Add New Customer</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-user"></i> First Name *</label>
+                                        @Html.TextBox("first_name", null, new { @class = "form-control", required = "required", placeholder = "Enter first name" })
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-user"></i> Last Name *</label>
+                                        @Html.TextBox("last_name", null, new { @class = "form-control", required = "required", placeholder = "Enter last name" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email *</label>
+                                @Html.TextBox("email", null, new { @class = "form-control", type = "email", required = "required", placeholder = "email@example.com" })
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Phone</label>
+                                @Html.TextBox("phone", null, new { @class = "form-control", placeholder = "(123) 456-7890" })
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Street Address</label>
+                                @Html.TextBox("street", null, new { @class = "form-control", placeholder = "123 Main Street" })
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-store"></i> Store *</label>
+                                @Html.DropDownList("store_id", (SelectList)ViewBag.Stores, "Select Store", new { @class = "form-control", required = "required" })
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-city"></i> City</label>
+                                        @Html.TextBox("city", null, new { @class = "form-control", placeholder = "City" })
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-flag"></i> State</label>
+                                        @Html.TextBox("state", null, new { @class = "form-control", placeholder = "State" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Staff
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+
+        @section Scripts {
+            <link href="~/Content/PagedList.css" rel="stylesheet" />
+        }
+</main>

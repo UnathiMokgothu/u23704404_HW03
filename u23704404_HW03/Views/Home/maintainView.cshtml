@@ -1,0 +1,518 @@
+﻿@model u23704404_HW03.Models.HomePageModel
+
+@{
+    ViewBag.Title = "maintainView";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Maintain</h2>
+
+<div class="row">
+    @*//staff*@
+    <section class="col-md-4">
+        <div class="card" style="max-height: 700px; overflow-y: auto;">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-users"></i> Staff</h4>
+            </div>
+
+            <div class="card-body p-2">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Store</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model.staffs)
+                            {
+                                <tr>
+                                    <td>@item.staff_id</td>
+                                    <td>@item.first_name @item.last_name</td>
+                                    <td>@item.email</td>
+                                    <td>@item.phone</td>
+                                    <td>@item.store.store_name</td>
+                                    <td>
+                                        <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#editStaffModal-@item.staff_id">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+
+                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editStaffModal-@item.staff_id">
+                                            <i class="fas fa-edit"></i> Update
+                                        </button>
+
+                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteStaffModal-@item.staff_id">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </td>
+                                </tr>
+
+
+                                //edit popup
+                                <div class="modal fade" id="editStaffModal-@item.staff_id" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("UpdateStaff", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("staff_id", item.staff_id)
+
+                                                <div class="modal-header bg-danger text-white">
+                                                    <h5 class="modal-title"><i class="fas fa-user-edit"></i> Edit Staff</h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="mb-3">
+                                                        <label>First Name</label>
+                                                        @Html.TextBox("first_name", item.first_name, new { @class = "form-control", required = "required" })
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label>Last Name</label>
+                                                        @Html.TextBox("last_name", item.last_name, new { @class = "form-control", required = "required" })
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label>Email</label>
+                                                        @Html.TextBox("email", item.email, new { @class = "form-control", required = "required" })
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label>Phone</label>
+                                                        @Html.TextBox("phone", item.phone, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                //update popup
+                                <div class="modal fade" id="editStaffModal-@item.staff_id" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("UpdateStaff", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("staff_id", item.staff_id)
+
+                                                <div class="modal-header bg-danger text-white">
+                                                    <h5 class="modal-title"><i class="fas fa-user-edit"></i> Update Staff</h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="mb-3">
+                                                        <label>First Name</label>
+                                                        @Html.TextBox("first_name", item.first_name, new { @class = "form-control", required = "required" })
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label>Last Name</label>
+                                                        @Html.TextBox("last_name", item.last_name, new { @class = "form-control", required = "required" })
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label>Email</label>
+                                                        @Html.TextBox("email", item.email, new { @class = "form-control", required = "required" })
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label>Phone</label>
+                                                        @Html.TextBox("phone", item.phone, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                //delete popup
+                                <div class="modal fade" id="deleteStaffModal-@item.staff_id" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("DeleteStaff", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("staff_id", item.staff_id)
+
+                                                <div class="modal-header bg-danger text-white">
+                                                    <h5 class="modal-title"><i class="fas fa-trash"></i> Delete Staff</h5>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    Are you sure you want to delete <strong>@item.first_name @item.last_name</strong>?
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+    </section>
+
+
+    @*//Customer*@
+    <section class="col-md-4">
+        <div class="card" style="max-height: 700px; overflow-y: auto;">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-user-friends"></i> Customer </h4>
+            </div>
+            <div class="card-body p-2">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th> City</th>
+                                <th>State</th>
+                                <th>Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.customers)
+                            {
+                                <tr>
+                                    <td>@item.first_name @item.last_name</td>
+                                    <td>@item.email</td>
+                                    <td>@item.phone</td>
+                                    <td>@item.street</td>
+                                    <td>@item.city</td>
+                                    <td>@item.state</td>
+
+                                    <td class="text-nowrap">
+                                        <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#editCustomerModal-@item.customer_id">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editCustomerModal-@item.customer_id">
+                                            <i class="fas fa-edit"></i> Update
+                                        </button>
+
+                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteCustomerModal-@item.customer_id">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                @* edit popup *@
+                                <div class="modal fade" id="editCustomerModal-@item.customer_id" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("UpdateCustomer", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("customer_id", item.customer_id)
+
+                                                <div class="modal-header bg-danger text-dark">
+                                                    <h5 class="modal-title"><i class="fas fa-user-edit"></i> Edit Customer</h5>
+                                                    <button type="button" class="close" data-dismiss="modal">
+                                                        <span>&times;</span>
+                                                    </button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-user"></i> First Name *</label>
+                                                                @Html.TextBox("first_name", item.first_name, new { @class = "form-control", required = "required" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-user"></i> Last Name *</label>
+                                                                @Html.TextBox("last_name", item.last_name, new { @class = "form-control", required = "required" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label><i class="fas fa-envelope"></i> Email *</label>
+                                                        @Html.TextBox("email", item.email, new { @class = "form-control", type = "email", required = "required" })
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label><i class="fas fa-phone"></i> Phone</label>
+                                                        @Html.TextBox("phone", item.phone, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label><i class="fas fa-map-marker-alt"></i> Street Address</label>
+                                                        @Html.TextBox("street", item.street, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-city"></i> City</label>
+                                                                @Html.TextBox("city", item.city, new { @class = "form-control" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-flag"></i> State</label>
+                                                                @Html.TextBox("state", item.state, new { @class = "form-control" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-mail-bulk"></i> Zip Code</label>
+                                                                @Html.TextBox("zip_code", item.zip_code, new { @class = "form-control" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                        <i class="fas fa-times"></i> Cancel
+                                                    </button>
+                                                    <button type="submit" class="btn btn-danger">
+                                                        <i class="fas fa-save"></i> Update Customer
+                                                    </button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                @* delete popup *@
+                                <div class="modal fade" id="deleteCustomerModal-@item.customer_id" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("DeleteCustomer", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("customer_id", item.customer_id)
+
+                                                <div class="modal-header bg-danger text-white">
+                                                    <h5 class="modal-title"><i class="fas fa-trash"></i> Delete Customer</h5>
+                                                    <button type="button" class="close text-white" data-dismiss="modal">
+                                                        <span>&times;</span>
+                                                    </button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="alert alert-warning">
+                                                        <i class="fas fa-exclamation-triangle"></i> Are you sure you want to delete this customer?
+                                                    </div>
+                                                    <p><strong>Name:</strong> @item.first_name @item.last_name</p>
+                                                    <p><strong>Email:</strong> @item.email</p>
+                                                    <p class="text-danger"><small>This action cannot be undone.</small></p>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                        <i class="fas fa-times"></i> Cancel
+                                                    </button>
+                                                    <button type="submit" class="btn btn-danger">
+                                                        <i class="fas fa-trash"></i> Delete
+                                                    </button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    @* PRODUCTS SECTION *@
+    <section class="col-md-4">
+        <div class="card" style="max-height: 700px; overflow-y: auto;">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-bicycle"></i> Product</h4>
+            </div>
+            <div class="card-body p-2">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Product name</th>
+                                <th>Model year</th>
+                                <th>Price</th>
+                                <th>Brand name</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.products)
+                            {
+                                <tr>
+                                    <td>
+                                        @item.product_name<br />
+                                    </td>
+
+                                    <td>
+                                        @item.model_year)
+                                    </td>
+
+                                    <td>
+                                        @item.list_price)
+                                    </td>
+
+                                    <td>
+                                        @item.brand.brand_name
+                                    </td>
+                                   
+                                    <td>
+                                        @item.category.category_name)
+                                    </td>
+
+                                    <td class="text-nowrap">
+                                        <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#editProductModal-@item.product_id">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editProductModal-@item.product_id">
+                                            <i class="fas fa-edit"></i> Update
+                                        </button>
+
+                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteProductModal-@item.product_id">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                @* edit popup *@
+                                <div class="modal fade" id="editProductModal-@item.product_id" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("UpdateProduct", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("product_id", item.product_id)
+
+                                                <div class="modal-header bg-danger text-light">
+                                                    <h5 class="modal-title"><i class="fas fa-bicycle"></i> Edit Product</h5>
+                                                    <button type="button" class="close" data-dismiss="modal">
+                                                        <span>&times;</span>
+                                                    </button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="form-group">
+                                                        <label><i class="fas fa-bicycle"></i> Product Name *</label>
+                                                        @Html.TextBox("product_name", item.product_name, new { @class = "form-control", required = "required" })
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-tag"></i> Brand *</label>
+                                                                @Html.DropDownList("brand_id", new SelectList(Model.brands, "brand_id", "brand_name", item.brand_id), new { @class = "form-control", required = "required" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-list"></i> Category *</label>
+                                                                @Html.DropDownList("category_id", new SelectList(Model.categories, "category_id", "category_name", item.category_id), new { @class = "form-control", required = "required" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-calendar"></i> Model Year *</label>
+                                                                @Html.TextBox("model_year", item.model_year, new { @class = "form-control", type = "number", required = "required" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label><i class="fas fa-dollar-sign"></i> List Price *</label>
+                                                                @Html.TextBox("list_price", item.list_price, new { @class = "form-control", type = "number", step = "0.01", required = "required" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="fas fa-save"></i> Update Product
+                                                    </button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @* delete pop-up *@
+                                <div class="modal fade" id="deleteProductModal-@item.product_id" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            @using (Html.BeginForm("DeleteProduct", "Home", FormMethod.Post))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("product_id", item.product_id)
+
+                                                <div class="modal-header bg-danger text-white">
+                                                    <h5 class="modal-title"><i class="fas fa-trash"></i> Delete Product</h5>
+                                                    <button type="button" class="close text-white" data-dismiss="modal">
+                                                        <span>&times;</span>
+                                                    </button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="alert alert-warning">
+                                                        <i class="fas fa-exclamation-triangle"></i> Are you sure you want to delete this product?
+                                                    </div>
+                                                    <p><strong>Product:</strong> @item.product_name</p>
+                                                    <p><strong>Brand:</strong> @item.brand.brand_name</p>
+                                                    <p><strong>Price:</strong> @item.list_price.ToString("C")</p>
+                                                    <p class="text-danger"><small>This action cannot be undone.</small></p>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                        <i class="fas fa-times"></i> Cancel
+                                                    </button>
+                                                    <button type="submit" class="btn btn-danger">
+                                                        <i class="fas fa-trash"></i> Delete
+                                                    </button>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>   
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+
+
+
